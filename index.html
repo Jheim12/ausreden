@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eishockey-Ausreden</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #0b1928;
+      color: #f4faff;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      box-sizing: border-box;
+      width: min(34rem, calc(100% - 2rem));
+      margin: 1rem;
+      padding: clamp(1.25rem, 5vw, 2.5rem);
+      border: 1px solid #496880;
+      border-radius: 1rem;
+      background: #142b40;
+    }
+    h1 { margin-top: 0; }
+    #ausrede {
+      padding: 1rem;
+      border-left: .25rem solid #91deff;
+      background: #0b1928;
+      font-size: 1.2rem;
+      overflow-wrap: anywhere;
+    }
+    .aktionen { display: flex; flex-wrap: wrap; gap: .75rem; }
+    button {
+      min-height: 44px;
+      padding: .65rem 1rem;
+      border: 1px solid #91deff;
+      border-radius: .5rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    #kopieren { background: #91deff; color: #0b1928; font-weight: 700; }
+    button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    #meldung { min-height: 1.5em; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Eishockey-Ausreden</h1>
+    <p id="ausrede" aria-live="polite"></p>
+    <div class="aktionen">
+      <button id="kopieren" type="button">Kopieren</button>
+      <button id="neu" type="button">Neue Ausrede</button>
+    </div>
+    <p id="meldung" role="status"></p>
+    <noscript>Aktiviere JavaScript, um eine Ausrede anzuzeigen.</noscript>
+  </main>
+  <script>
+    const ausreden = ["Darm hat Heimspiel. Bin raus.", "Coiffeur hat wieder den Kopf getroffen.", "Drei Pfeile, neun Punkte. Muss üben.", "Darts im Kalender. Hockey offenbar im Spam.", "In Buchsi angekommen. Motivation noch im Breitenrain.", "Zügelkiste «Hockey» leer. Zügelkiste «Küche» stinkt.", "Schlittschuhe in der Warenannahme. Schon verkauft.", "Wohnung geräumt. Rücken gleich mit entsorgt.", "Besen fällt aus. Stiel hinüber.", "Ka-We-De Büeli hat heute Warmbad.", "Ski waren top. Knie sind anderer Meinung.", "Snowboarden ging. Socken anziehen geht nicht.", "Hänge noch im Gleitschirm. Schickt Bier.", "Bei YB hiess das Belastungssteuerung. Bei mir heisst’s Sofa.", "Hab mich aufgewärmt. Mehr liegt altersbedingt nicht drin.", "Bin heute Day-to-Day. Seit 1988.", "Hab beim Schnüren schon gestöhnt. Frau war kurz optimistisch.", "Leiste zwickt. Wenigstens diesmal vom Sport.", "Bin auf dem WC. Verlängerung.", "Elite Prospects hat keine Zahlen. Der Darm schon."];
+    const anzeige = document.querySelector("#ausrede");
+    const meldung = document.querySelector("#meldung");
+
+    function zeigeAusrede() {
+      const andere = ausreden.filter(text => text !== anzeige.textContent);
+      const auswahl = andere.length ? andere : ausreden;
+      anzeige.textContent = auswahl[Math.floor(Math.random() * auswahl.length)];
+      meldung.textContent = "";
+    }
+
+    document.querySelector("#neu").addEventListener("click", zeigeAusrede);
+    document.querySelector("#kopieren").addEventListener("click", async () => {
+      const text = anzeige.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (anzeige.textContent === text) {
+          meldung.textContent = "Kopiert!";
+        }
+      } catch {
+        if (anzeige.textContent === text) {
+          meldung.textContent = "Bitte markiere und kopiere die Ausrede von Hand.";
+        }
+      }
+    });
+
+    zeigeAusrede();
+  </script>
+</body>
+</html>
