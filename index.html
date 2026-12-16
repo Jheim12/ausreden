@@ -1,94 +1,115 @@
-<!doctype html>
-<html lang="de-CH">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eishockey-Ausreden</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #0b1928;
-      color: #f4faff;
-    }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(34rem, calc(100% - 2rem));
-      margin: 1rem;
-      padding: clamp(1.25rem, 5vw, 2.5rem);
-      border: 1px solid #496880;
-      border-radius: 1rem;
-      background: #142b40;
-    }
-    h1 { margin-top: 0; }
-    #ausrede {
-      padding: 1rem;
-      border-left: .25rem solid #91deff;
-      background: #0b1928;
-      font-size: 1.2rem;
-      overflow-wrap: anywhere;
-    }
-    .aktionen { display: flex; flex-wrap: wrap; gap: .75rem; }
-    button {
-      min-height: 44px;
-      padding: .65rem 1rem;
-      border: 1px solid #91deff;
-      border-radius: .5rem;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-    }
-    #kopieren { background: #91deff; color: #0b1928; font-weight: 700; }
-    button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-    #meldung { min-height: 1.5em; margin-bottom: 0; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Eishockey-Ausreden</h1>
-    <p id="ausrede" aria-live="polite"></p>
-    <div class="aktionen">
-      <button id="kopieren" type="button">Kopieren</button>
-      <button id="neu" type="button">Neue Ausrede</button>
-    </div>
-    <p id="meldung" role="status"></p>
-    <noscript>Aktiviere JavaScript, um eine Ausrede anzuzeigen.</noscript>
-  </main>
-  <script>
-    const ausreden = ["Darm hat Heimspiel. Bin raus.", "Coiffeur hat wieder den Kopf getroffen.", "Drei Pfeile, neun Punkte. Muss üben.", "Darts im Kalender. Hockey offenbar im Spam.", "In Buchsi angekommen. Motivation noch im Breitenrain.", "Zügelkiste «Hockey» leer. Zügelkiste «Küche» stinkt.", "Schlittschuhe in der Warenannahme. Schon verkauft.", "Wohnung geräumt. Rücken gleich mit entsorgt.", "Besen fällt aus. Stiel hinüber.", "Ka-We-De Büeli hat heute Warmbad.", "Ski waren top. Knie sind anderer Meinung.", "Snowboarden ging. Socken anziehen geht nicht.", "Hänge noch im Gleitschirm. Schickt Bier.", "Bei YB hiess das Belastungssteuerung. Bei mir heisst’s Sofa.", "Hab mich aufgewärmt. Mehr liegt altersbedingt nicht drin.", "Bin heute Day-to-Day. Seit 1988.", "Hab beim Schnüren schon gestöhnt. Frau war kurz optimistisch.", "Leiste zwickt. Wenigstens diesmal vom Sport.", "Bin auf dem WC. Verlängerung.", "Elite Prospects hat keine Zahlen. Der Darm schon."];
-    const anzeige = document.querySelector("#ausrede");
-    const meldung = document.querySelector("#meldung");
-
-    function zeigeAusrede() {
-      const andere = ausreden.filter(text => text !== anzeige.textContent);
-      const auswahl = andere.length ? andere : ausreden;
-      anzeige.textContent = auswahl[Math.floor(Math.random() * auswahl.length)];
-      meldung.textContent = "";
-    }
-
-    document.querySelector("#neu").addEventListener("click", zeigeAusrede);
-    document.querySelector("#kopieren").addEventListener("click", async () => {
-      const text = anzeige.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        if (anzeige.textContent === text) {
-          meldung.textContent = "Kopiert!";
-        }
-      } catch {
-        if (anzeige.textContent === text) {
-          meldung.textContent = "Bitte markiere und kopiere die Ausrede von Hand.";
-        }
-      }
-    });
-
-    zeigeAusrede();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="de-CH"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Besen meldet ab · Bern 96</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 45%,#164783,#061935 85%);color:white;font: bold 15px Arial,sans-serif;min-height:100svh;display:grid;grid-template-rows:auto auto 1fr auto;position:relative;isolation:isolate}body:before{content:'';height:15px;background:linear-gradient(#ffd231 55%,transparent 55% 75%,white 75%)}header,footer{display:flex;justify-content:space-between;align-items:center;letter-spacing:1.6px;font-size:12px}header,main,footer{width:min(86%,1060px);margin:auto}header{padding-top:32px}footer{padding:22px 0 30px;border-top:1px solid #ffffff40;color:#bdd2ed}main{padding:9vh 0}aside{position:absolute;inset:0;overflow:hidden;z-index:-1}svg{position:absolute;width:min(72vw,90vh);right:-6%;top:50%;transform:translateY(-50%) rotate(-13deg);opacity:.19}b,small{color:#ffd231}small{letter-spacing:2px}h1{font:italic 1000 clamp(45px,6.2vw,88px)/1.03 Arial,sans-serif;letter-spacing:-.055em;max-width:16ch;margin:24px 0;overflow-wrap:anywhere}p{color:#c6d9f3;margin:0 0 40px}button{border:1px solid #ffffff80;border-radius:8px;color:white;background:#06193570;padding:17px 23px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}button:first-of-type{background:#ffd231;color:#061935;border-color:#ffd231}button:hover{filter:brightness(1.13)}@media(max-width:650px){svg{width:105vw;top:34%;right:-33%;opacity:.14}header,footer{font-size:10px}button{padding:15px}main{padding:8vh 0}}
+</style>
+<aside><svg viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="237" fill="none" stroke="white" stroke-width="13"/><circle cx="250" cy="250" r="216" fill="none" stroke="#ffd231" stroke-width="8"/><g fill="none" stroke="white" stroke-width="14" stroke-linejoin="round"><path id="stick" d="M110 112L306 378H380"/><use href="#stick" transform="translate(500 0) scale(-1 1)"/></g><g text-anchor="middle" font-family="Arial" font-weight="1000" stroke="#092451" stroke-width="14" paint-order="stroke"><text x="250" y="171" font-size="86" fill="#ffd231">BERN</text><text x="250" y="343" font-size="227" fill="white">96</text></g></svg></aside>
+<header><span>EHC BERN <b>96</b></span></header>
+<main><small>● &nbsp; HEUTE NICHT DABEI</small><h1 aria-live="polite" id="quote"></h1><p>– Pascal Zehnder</p><button id="next">Nächste Ausrede &nbsp; ↻</button><button id="copy">Kopieren</button></main>
+<footer><span>BÄSE'S AUSREDE NR.</span><span id="num"></span></footer>
+<script>
+const list=
+[
+  "Papierschnitt am Schussfinger. Der Vertrag liegt auf Eis.",
+  "Bin die Treppe runtergefallen. Persönliche Bestzeit.",
+  "Hab beim Sockenanziehen den Schrank gecheckt. Der steht noch.",
+  "Wollte einen Krampf vortäuschen. Jetzt hab ich einen.",
+  "Bin barfuss auf einen Würfel getreten. Sechs.",
+  "Hab mir beim Ausziehen vom Pulli den Daumen ins Auge gerammt.",
+  "Bin beim Aussteigen am Gurt zurück ins Auto geholt worden.",
+  "Hab mir mit dem Spannbettlaken selber eine geschmiert.",
+  "Wollte die Glastür für jemanden aufhalten. Sie war schon zu.",
+  "Hab beim Niesen den Rücken verstellt. Finde die alte Einstellung nicht mehr.",
+  "Mein Knie knackt jetzt auch beim Zuschauen.",
+  "Ha mi churz abghocket. Das wär’s gsi.",
+  "Meine Hüfte braucht zwei Werktage zum Aufwärmen.",
+  "Hab mich gebückt und gleich überlegt, was ich hier unten sonst noch erledigen kann.",
+  "Mein Jahrgang trainiert heute im warmen Becken.",
+  "Hab den linken Schlittschuh gebunden. Für rechts kommt morgen die Spitex.",
+  "Der Physio hat «bis bald» gesagt. Ich sitze noch im Wartezimmer.",
+  "Mein Rücken ist wieder gerade. Ich liege jetzt quer im Gang.",
+  "Hab mich im Schlaf verletzt. Gegner unbekannt.",
+  "Meine Knie tönen wie zwei Leute, die im Kino Chips essen.",
+  "Hab in der Brocki «alles muss raus» gesagt. Jetzt ist mein Velo weg.",
+  "Stehe zu lange still in der Warenannahme. Bin jetzt mit 8.– angeschrieben.",
+  "Wir räumen eine Wohnung. Hab das Klavier schon mal aufgeklappt.",
+  "Hab ein Schlafsofa getestet. Wie spät ist es?",
+  "Jemand hat ein Puzzle mit 3000 Teilen gebracht. Muss kurz zählen.",
+  "Hab meinen Hockeysack zur Arbeit mitgenommen. Verkauft für einen Fünfliber.",
+  "Bin im Kleiderschrank mitgefahren. Weiss jemand, wo wir heute liefern?",
+  "Hab in der Brocki einen Bumerang angenommen. Zum vierten Mal.",
+  "Sofa steckt im Treppenhaus. Ich bin der auf der Wandseite.",
+  "Hab «funktioniert einwandfrei» aufs Rudergerät geklebt. Jetzt wollen sie Beweise.",
+  "Hab beim Zügeln die Kiste «Sofort öffnen» zuunterst eingeladen.",
+  "Bin aus Gewohnheit in den Breitsch gefahren. Die Neuen haben mich zum Znacht eingeladen.",
+  "Mein Navi will, dass ich Münchenbuchsee buchstabiere.",
+  "Hab in Buchsi den Keller gefunden. Jetzt fehlt mir die Wohnung.",
+  "Mein Hockeyzeug ist in der Kiste «Küche». Es gibt neun.",
+  "Hab den Nachbarn versprochen, nach acht keinen Lärm zu machen. Kann die Knie nicht beugen.",
+  "Hab den Schlüssel in der alten Wohnung abgegeben. Leider den neuen.",
+  "Hab mich beim Vorstellen im Haus als Babysitter angeboten. Dachte, das sei Höflichkeit.",
+  "Wollte in Buchsi schnell den Karton entsorgen. Jetzt zügle ich jemand anderem.",
+  "Mein Bett steht endlich. Ich prüfe, ob es den Umzug überlebt hat.",
+  "Hab mir fürs Training einen Wecker gestellt. Hat mitten im Halbfinal geklingelt.",
+  "Stehe seit halb sieben vor der Doppel-16.",
+  "Hab mich fürs Dartsturnier abgemeldet. Offenbar im Hockeychat.",
+  "Wollte nur drei Pfeile werfen. Jetzt läuft mein Einmarschlied.",
+  "Kann erst gehen, wenn ich treffe. Sucht schon mal Ersatz für Samstag.",
+  "Hab beim Darts endlich die Mitte getroffen. Vom Lichtschalter.",
+  "Bin beim Pfeileholen falsch abgebogen. Stehe im Final.",
+  "Suche den dritten Pfeil. Barfuss traut sich hier keiner mehr raus.",
+  "Dachte, wir spielen heute auswärts. Bin in der anderen Beiz.",
+  "Ha 180! Leider no 321 vor mir.",
+  "Bin noch am Skilift. Mein Ärmel hat eine Tageskarte.",
+  "Hab «letzte Abfahrt» gesagt. Jetzt sitzen wir seit drei Stunden auf der Terrasse.",
+  "Mein Snowboard ist schon im Tal. Ich gehe zu Fuss.",
+  "Hab beim Après-Ski «nur es Chlises» bestellt. Es kam ein Akkordeon.",
+  "Bin im Tiefschnee stecken geblieben. Man sieht noch den Preis am Helm.",
+  "Hab den Skiträger montiert. Jetzt geht das Garagentor nur noch halb auf.",
+  "Wollte einem Kind zeigen, wie man bremst. Es holt jetzt Hilfe.",
+  "Sitze im Sessellift und winke meinem Handschuh nach.",
+  "Hab am Bügellift sechs Leute abgeräumt. Muss noch Personalien angeben.",
+  "Der Skischuh ist offen. Der Fuss weiss es noch nicht.",
+  "Bin mit dem Gleitschirm über der Halle. Macht mal oben auf.",
+  "Wollte in Buchsi landen. Wie viel kostet ein Taxi ab Frankreich?",
+  "Hab zu viel Thermik erwischt. Sehe jetzt, wer von euch eine Glatze hat.",
+  "Mein Landeplatz ist besetzt. Die Kuh war zuerst da.",
+  "Entwirre die Leinen. Habe inzwischen zwei Topflappen gehäkelt.",
+  "Bin gelandet. Der Bauer möchte noch kurz über seinen Raps reden.",
+  "Hänge im Baum. Der Empfang ist sensationell.",
+  "Hab beim Start den Bus nach Hause von oben gesehen. War der letzte.",
+  "Mein Gleitschirm trocknet im Gang. Die Haustür ist irgendwo darunter.",
+  "Fliege gerade rückwärts. Bin also theoretisch schon auf dem Heimweg.",
+  "Hab noch den YB-Rhythmus drin. Nach 90 Minuten ist für mich Feierabend.",
+  "Bin beim Wankdorf aus Versehen durch den Personaleingang. Muss jetzt 400 Becher stapeln.",
+  "Hab wie früher bei YB den Rasen kontrolliert. Euer Platz ist komplett gefroren.",
+  "Warte seit 20 Minuten auf den VAR. War ich wirklich angemeldet?",
+  "Hab beim Umziehen ein altes YB-Badge gefunden. Probiere noch, welche Türen gehen.",
+  "Besen hier. Bin im Putzschrank eingeschlossen.",
+  "Sie haben «Besen raus!» gerufen. Bin wieder heim.",
+  "Als Ka-We-De Büeli hab ich mich beim Badieingang angestellt. Es ist Dezember.",
+  "Dr Bäse het sech bim Wüsche s Chrüz verrisse.",
+  "Hab dem Saugroboter ein Rennen angeboten. Wir stecken beide unter dem Sofa.",
+  "Der Coiffeur hat gefragt, ob’s hinten so geht. Hab genickt. Gleiche Verletzung wie damals.",
+  "Heute nur die Spitzen geschnitten. Trotzdem Körperkontaktverbot.",
+  "Hab mir den Pony selber geschnitten. Komme erst wieder, wenn er die Augenbrauen erreicht.",
+  "Nach der letzten Darmspiegelung will ich erst das Video mit dem Coach analysieren.",
+  "Hab einem Furz vertraut. Rookiefehler.",
+  "Mein Darm spielt heute mit vier Linien und kurzen Wechseln.",
+  "Bin auf dem WC. Bitte wechselt schon mal ohne mich.",
+  "Hab «mild» bestellt. Der Koch hat gelacht.",
+  "Mein Bauch hat gepfiffen. Ich dachte, das war der Schiri.",
+  "Ha Durchfa… nei wart, dä hani scho gha.",
+  "Hab die Schlittschuhe frisch schleifen lassen. Will das nicht gleich wieder ruinieren.",
+  "Mein Helm sitzt perfekt. Die Brille liegt noch drin.",
+  "Hab den Tiefschutz im falschen Hosenbein. Laufe seit zehn Minuten im Kreis.",
+  "Wollte meinen Stock kürzen. Hab zweimal gemessen und zweimal gesägt.",
+  "Hab den Puck zum Aufwärmen gegen die Garagenwand gespielt. Suche jetzt eine Heckscheibe.",
+  "Meine Handschuhe sind nach dem Waschen endlich trocken. Passen jetzt dem Göttibueb.",
+  "Hab in der Garderobe «Wer fehlt?» gefragt. Alle sagten «Besen». Bin wieder gegangen.",
+  "Hab auf Elite Prospects gesehen, dass Trainings dort gar nicht zählen.",
+  "Wollte euch mit meiner Anwesenheit überraschen. Jetzt habt ihr schon gefragt.",
+  "Jungs, heute schaff ich’s wirklich. Sorry, das war die Vorlage für nächste Woche."
+];let pool=[],i=1,t;function render(){quote.textContent=list[i];num.textContent=String(i+1).padStart(3,'0')+' / '+list.length;copy.textContent='Kopieren'}
+render();next.onclick=()=>{if(!pool.length)pool=list.map((_,j)=>j).filter(j=>j!==i);i=pool.splice(Math.floor(Math.random()*pool.length),1)[0];render()}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(quote.textContent)}catch{const a=document.createElement('textarea');a.value=quote.textContent;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return prompt('Ausrede kopieren',quote.textContent)}copy.textContent='Kopiert ✓';clearTimeout(t);t=setTimeout(()=>copy.textContent='Kopieren',1600)}
+</script></html>
